@@ -29,6 +29,14 @@ test('money parser rejects dates, IDs, malformed separators, and nonpositive amo
   }
 });
 
+test('money parser reads Taiwan dollar amounts but not IDs that start with NT', () => {
+  const { context } = loadWorker();
+  for (const [raw, expected] of [
+    ['NT$380', 380], ['NT$ 1,280', 1280], ['nt$380', 380], ['NT＄380', 380], ['TWD 380', 380], ['380 TWD', 380],
+    ['NT380', null], ['NT$', null], ['NT$1,23,45', null]
+  ]) assert.equal(context.parseMoneyCandidateLocal(raw), expected, raw);
+});
+
 test('scoring returns unique candidates and prefers an amount beside a total label', () => {
   const { context } = loadWorker();
   const result = context.scoreResult({ text: 'TOTAL 1,250.00', words: [
@@ -118,7 +126,7 @@ test('initialization failure is reported and transferred image is closed', async
 test('every currency maps to the intended receipt OCR model', () => {
   const { context } = loadWorker();
   const expected = { thb: 'eng+tha', idr: 'eng+ind', php: 'eng+fil', jpy: 'eng+jpn', myr: 'eng+msa',
-    cny: 'eng+chi_sim', krw: 'eng+kor', sgd: 'eng', hkd: 'eng+chi_tra', vnd: 'eng+vie' };
+    cny: 'eng+chi_sim', krw: 'eng+kor', sgd: 'eng', hkd: 'eng+chi_tra', twd: 'eng+chi_tra', vnd: 'eng+vie' };
   for (const [currency, models] of Object.entries(expected)) assert.equal(context.getOCRLanguages(currency), models);
   assert.throws(() => context.getOCRLanguages('unsupported'), /Unsupported receipt currency/);
 });

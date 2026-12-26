@@ -193,6 +193,17 @@ test('all supported currency pairs convert both ways using each currency precisi
   }
 });
 
+test('TWD converts both ways and is shown in whole dollars', () => {
+  const { context, element } = loadApp({}, { sourceCurrency: 'thb', selectedCurrency: 'twd' });
+  context.applyRates({ twd: 0.97291823 });
+  element('thb').value = '500';
+  element('thb').listeners.input();
+  assert.equal(element('second-currency').value, '486');
+  element('second-currency').value = '380';
+  element('second-currency').listeners.input();
+  assert.equal(element('thb').value, '390.58');
+});
+
 test('source changes recalculate, persist, restore, and reject identical selections', () => {
   const { context, element, state } = loadApp();
   context.applyRates({ vnd: 800, sgd: 0.04 });

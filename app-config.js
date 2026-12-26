@@ -11,6 +11,7 @@ globalThis.CurrencyConverterConfig = {
     krw: { precision: 0, language: 'ko' },
     sgd: { precision: 2, language: 'en' },
     hkd: { precision: 2, language: 'zh-Hant' },
+    twd: { precision: 0, language: 'zh-Hant' },
     vnd: { precision: 0, language: 'vi' }
   },
   languages: {
@@ -22,7 +23,7 @@ globalThis.CurrencyConverterConfig = {
     'zh-Hans': { name: '简体中文', locale: 'zh-CN', ocr: 'chi_sim' },
     ko: { name: '한국어', locale: 'ko-KR', ocr: 'kor' },
     en: { name: 'English', locale: 'en-SG', ocr: 'eng' },
-    'zh-Hant': { name: '繁體中文（香港）', locale: 'zh-HK', ocr: 'chi_tra' },
+    'zh-Hant': { name: '繁體中文', locale: 'zh-HK', ocr: 'chi_tra' },
     vi: { name: 'Tiếng Việt', locale: 'vi-VN', ocr: 'vie' }
   }
 };

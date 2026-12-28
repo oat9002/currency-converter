@@ -128,7 +128,7 @@ function scoreResult(data = {}) {
   }
   // Some engine outputs have only plain text. Always ask the user to confirm these.
   if (!words.length) {
-    const withoutDates = text.replace(/\d+(?:[/:\-]\d+)+/g, ' ');
+    const withoutDates = text.replace(/\d+(?:[/:-]\d+)+/g, ' ');
     for (const match of withoutDates.matchAll(/(?:\d{1,3}(?:[, .]\d{3})+|\d+)(?:[.,]\d{1,2})?/g)) {
       const value = parseMoneyCandidateLocal(match[0]);
       if (value !== null) byValue.set(value, { value, text: match[0], confidence: 0, score: 0 });

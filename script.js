@@ -355,7 +355,7 @@ async function focusCamera(clientX, clientY) {
     focusStatus.textContent = I18N.t('tapToFocus');
     // This acknowledges the request, not a guarantee that the lens has settled.
     focusTimer = setTimeout(() => { focusMarker.hidden = true; }, 1000);
-  } catch (error) {
+  } catch {
     if (session === cameraSession && request === focusRequest) focusStatus.textContent = I18N.t('focusFailed');
   } finally {
     if (request === focusRequest) focusing = false;

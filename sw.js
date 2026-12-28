@@ -66,7 +66,7 @@ async function cachedExternalAsset(request) {
   if (cached) return cached;
   const response = await fetch(request);
   if (response.ok) {
-    try { await cache.put(request, response.clone()); } catch (error) { /* Keep the network result. */ }
+    try { await cache.put(request, response.clone()); } catch { /* Keep the network result. */ }
   }
   return response;
 }

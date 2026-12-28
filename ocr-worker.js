@@ -70,7 +70,7 @@ function normalizeDigits(value) {
 }
 
 const CURRENCY_PATTERN = Object.keys(CurrencyConverterConfig.currencies).join('|');
-const LEADING_CURRENCY = new RegExp(`^(?:${CURRENCY_PATTERN})\\s*`, 'i');
+const LEADING_CURRENCY = new RegExp(`^(?:${CURRENCY_PATTERN}|nt(?=\\$))\\s*`, 'i');
 const TRAILING_CURRENCY = new RegExp(`\\s*(?:${CURRENCY_PATTERN})$`, 'i');
 
 function parseMoneyCandidateLocal(raw) {

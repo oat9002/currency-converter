@@ -82,6 +82,15 @@ test('every currency has a language and every offered language has a complete tr
   for (const match of html.matchAll(/data-i18n(?:-aria-label)?="([^"]+)"/g)) assert.ok(messages.en[match[1]], match[1]);
 });
 
+test('HKD and TWD share one Traditional Chinese interface language', () => {
+  const { context } = loadApp();
+  const { currencies, languages } = context.CurrencyConverterConfig;
+  assert.equal(currencies.hkd.language, 'zh-Hant');
+  assert.equal(currencies.twd.language, 'zh-Hant');
+  assert.equal(context.CurrencyConverterI18n.supportedLanguages.filter(code => code === 'zh-Hant').length, 1);
+  assert.equal(languages['zh-Hant'].name, '繁體中文');
+});
+
 test('language matching respects saved choice, browser order, Chinese scripts, and Filipino alias', () => {
   const { context } = loadApp();
   const i18n = context.CurrencyConverterI18n;

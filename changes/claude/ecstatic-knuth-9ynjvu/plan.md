@@ -20,6 +20,7 @@ A pull request targeting `main` gets a check named `HTML, lint and tests`. It is
 
 - **`html-validate` with the `html-validate:standard` preset.** It runs offline from npm. On the planned commit, `index.html` and the three `tests/*.html` pages pass unchanged. The `recommended` preset reports 18 errors, all style or preference rules.
 - **ESLint with `js.configs.recommended`**, flat config, no formatter and no style rules.
+- **Worker files get only worker globals.** `document` or `CurrencyConverterI18n` in `sw.js` or `ocr-worker.js` would crash at runtime, so lint must report it.
 - **A separate workflow**, so that pull requests never run in the workflow that has the Firebase token. Use `pull_request`, never `pull_request_target`, with `contents: read` and no secrets.
 - **One job.** Later steps use `if: ${{ !cancelled() }}`, so one run shows every failure.
 - **Not enforced by branch protection**, because a required check would reject the direct push by the deploy's bump step.
@@ -60,14 +61,20 @@ import globals from 'globals';
 export default [
   { ignores: ['changes/**', 'node_modules/**'] },
   js.configs.recommended,
-  { files: ['**/*.js'], languageOptions: { sourceType: 'script', globals: {
+  { files: ['**/*.js'], languageOptions: { sourceType: 'script' } },
+  // Workers have no page globals, so they get their own lists below.
+  { files: ['**/*.js'], ignores: ['sw.js', 'ocr-worker.js'], languageOptions: { globals: {
     ...globals.browser,
     CurrencyConverterConfig: 'readonly',
     CurrencyConverterMessages: 'readonly',
     CurrencyConverterI18n: 'readonly',
   } } },
   { files: ['sw.js'], languageOptions: { globals: { ...globals.serviceworker } } },
-  { files: ['ocr-worker.js'], languageOptions: { globals: { ...globals.worker, Tesseract: 'readonly' } } },
+  { files: ['ocr-worker.js'], languageOptions: { globals: {
+    ...globals.worker,
+    CurrencyConverterConfig: 'readonly',
+    Tesseract: 'readonly',
+  } } },
   { files: ['tests/**/*.cjs'], languageOptions: { sourceType: 'commonjs', globals: { ...globals.node } } },
 ];
 ```
@@ -150,6 +157,7 @@ jobs:
 
 - delete one `</div>` from `index.html`: `npm run lint:html` exits 1 with `close-order`
 - add `const x = missingThing;` to a new `.js` file: `npm run lint:js` exits 1 with `no-undef`
+- use `document` in `sw.js` and in `ocr-worker.js`: `npm run lint:js` exits 1 with `no-undef` for both
 
 ## Final checks
 
